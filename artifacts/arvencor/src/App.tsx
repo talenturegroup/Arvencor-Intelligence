@@ -3,227 +3,250 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Terminal, Network, Shield, BrainCircuit, Activity, Cpu, Mail } from "lucide-react";
-import logoPath from "@assets/ChatGPT_Image_Jun_6,_2026,_11_29_13_PM.png_Logo_1780933263898.png";
+import { motion } from "framer-motion";
+const logoPath = `${import.meta.env.BASE_URL}logo.png`;
 
 const queryClient = new QueryClient();
 
-function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay, ease: [0.22, 0.61, 0.36, 1] },
+  }),
+};
 
-function Navbar() {
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-12 backdrop-blur-md bg-background/80 border-b border-white/5">
-      <div className="flex items-center gap-2">
-        <a href="#hero" className="transition-opacity hover:opacity-80">
-          <img src={logoPath} alt="Arvencor Logo" className="h-10 w-auto object-contain" />
-        </a>
-      </div>
-      <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-        <a href="#mission" className="hover:text-foreground transition-colors">Mission</a>
-        <a href="#areas" className="hover:text-foreground transition-colors">Areas of Interest</a>
-        <a href="#research" className="hover:text-foreground transition-colors">R&D</a>
-        <a href="#status" className="hover:text-foreground transition-colors">Status</a>
-        <a href="#connect" className="text-primary hover:text-primary/80 transition-colors">Connect</a>
-      </div>
-    </nav>
-  );
-}
+const AREAS = [
+  "Artificial Intelligence",
+  "Human-AI Collaboration",
+  "Decision Systems",
+  "Knowledge Networks",
+  "Organizational Intelligence",
+  "Trust & Governance",
+  "Emerging Technologies",
+];
 
 function Home() {
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const heroY = useTransform(scrollY, [0, 400], [0, 100]);
-
-  const areas = [
-    { title: "Artificial Intelligence", icon: <Cpu className="w-5 h-5" /> },
-    { title: "Human-AI Collaboration", icon: <Network className="w-5 h-5" /> },
-    { title: "Decision Systems", icon: <Activity className="w-5 h-5" /> },
-    { title: "Knowledge Networks", icon: <BrainCircuit className="w-5 h-5" /> },
-    { title: "Organizational Intelligence", icon: <Terminal className="w-5 h-5" /> },
-    { title: "Trust & Governance", icon: <Shield className="w-5 h-5" /> },
-    { title: "Emerging Technologies", icon: <Activity className="w-5 h-5" /> }
-  ];
-
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/30">
-      <Navbar />
+    <div className="min-h-screen bg-background text-foreground">
 
-      {/* Hero Section */}
-      <section id="hero" className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 pt-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
-        
-        <motion.div 
-          className="max-w-4xl z-10"
-          style={{ opacity: heroOpacity, y: heroY }}
+      {/* ── Nav ── */}
+      <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-8 md:px-16 h-16 border-b border-white/5 bg-background/70 backdrop-blur-md">
+        <a href="#hero">
+          <img src={logoPath} alt="Arvencor" className="h-8 w-auto opacity-90 hover:opacity-100 transition-opacity" />
+        </a>
+        <div className="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-white/40 font-medium">
+          <a href="#about"   className="hover:text-white/80 transition-colors">About</a>
+          <a href="#areas"   className="hover:text-white/80 transition-colors">Research</a>
+          <a href="#connect" className="hover:text-white transition-colors text-white/70">Connect</a>
+        </div>
+      </nav>
+
+      {/* ── Hero ── */}
+      <section id="hero" className="flex flex-col items-center justify-center text-center min-h-screen px-6 pt-16">
+
+        {/* Big logo mark */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: [0.22, 0.61, 0.36, 1] }}
+          className="mb-10"
         >
-          <motion.div 
-            initial={{ opacity: 0, opacity: 0 }} 
-            animate={{ opacity: 1, opacity: 1 }} 
-            transition={{ duration: 1 }}
-            className="flex items-center gap-4 mb-8"
-          >
-            <div className="h-[1px] w-12 bg-primary"></div>
-            <span className="text-primary font-mono text-sm tracking-widest uppercase">Calibrated. Aligned. Trusted. At Scale.</span>
-          </motion.div>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium tracking-tight mb-8 leading-[1.1]"
-          >
-            Researching the <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">
-              Future of <br className="hidden md:block"/> Intelligence Systems
-            </span>
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
-          >
-            Arvencor is an independent research and development company exploring the intersection of artificial intelligence, human decision-making, and complex systems.
-          </motion.p>
+          <img
+            src={logoPath}
+            alt="Arvencor"
+            className="h-40 md:h-52 w-auto mx-auto"
+            data-testid="img-hero-logo"
+          />
         </motion.div>
 
-        <motion.div 
+        <motion.p
+          custom={0.3}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="text-[11px] tracking-[0.3em] text-primary uppercase font-mono mb-8"
+        >
+          Calibrated&nbsp;&nbsp;·&nbsp;&nbsp;Aligned&nbsp;&nbsp;·&nbsp;&nbsp;Trusted&nbsp;&nbsp;·&nbsp;&nbsp;At Scale
+        </motion.p>
+
+        <motion.h1
+          custom={0.45}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.15] max-w-3xl mb-6"
+        >
+          Researching the Future of<br className="hidden md:block" /> Intelligence Systems
+        </motion.h1>
+
+        <motion.p
+          custom={0.6}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="text-base md:text-lg text-white/50 max-w-xl leading-relaxed"
+        >
+          An independent R&amp;D company exploring the intersection of artificial
+          intelligence, human decision-making, and complex systems.
+        </motion.p>
+
+        {/* Scroll hint */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-12 left-6 md:left-12 flex flex-col items-center gap-4"
+          transition={{ delay: 1.4, duration: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <div className="w-[1px] h-24 bg-gradient-to-b from-white/20 to-transparent"></div>
+          <div className="w-px h-10 bg-gradient-to-b from-white/20 to-transparent" />
         </motion.div>
       </section>
 
-      {/* Mission Section */}
-      <section id="mission" className="py-32 px-6 md:px-12 border-t border-white/5 relative">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <h2 className="text-sm font-mono text-primary mb-8 tracking-widest uppercase">01 / Mission</h2>
-            <p className="text-2xl md:text-4xl font-serif leading-snug text-white/90">
-              "We believe the next generation of technology will be defined not only by advances in computation, but by how intelligence is coordinated, applied, and trusted across increasingly complex environments. Our work spans research, experimentation, and the development of novel systems designed to address emerging challenges in an AI-enabled world."
+      {/* ── About / Mission ── */}
+      <section id="about" className="py-28 px-6 md:px-16 border-t border-white/5">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="max-w-3xl mx-auto"
+        >
+          <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-6">Mission</span>
+          <p className="text-xl md:text-2xl text-white/80 leading-relaxed">
+            We believe the next generation of technology will be defined not only by advances in
+            computation, but by how intelligence is coordinated, applied, and trusted across
+            increasingly complex environments. Our work spans research, experimentation, and the
+            development of novel systems designed to address emerging challenges in an AI-enabled world.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* ── Areas of Interest ── */}
+      <section id="areas" className="py-28 px-6 md:px-16 border-t border-white/5 bg-white/[0.02]">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="mb-14"
+          >
+            <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-4">Areas of Interest</span>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">Core Research Domains</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-white/5 border border-white/5 rounded-xl overflow-hidden">
+            {AREAS.map((area, i) => (
+              <motion.div
+                key={area}
+                custom={i * 0.06}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+                className="bg-background px-6 py-5 hover:bg-white/[0.04] transition-colors cursor-default"
+                data-testid={`card-area-${i}`}
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-primary mb-3 opacity-70" />
+                <p className="text-[15px] font-medium text-white/80 leading-snug">{area}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── R&D ── */}
+      <section id="rd" className="py-28 px-6 md:px-16 border-t border-white/5">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+          >
+            <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-4">Research &amp; Development</span>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+              Operating at the intersection of technology and systems thinking
+            </h2>
+          </motion.div>
+          <motion.div
+            custom={0.15}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="text-white/55 text-base md:text-[17px] leading-relaxed space-y-4"
+          >
+            <p>
+              Our focus is understanding how advances in AI and related technologies are changing
+              the way individuals, organizations, and institutions make decisions and solve problems.
             </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Areas of Interest */}
-      <section id="areas" className="py-32 px-6 md:px-12 border-t border-white/5 bg-secondary/30 relative">
-        <div className="max-w-7xl mx-auto">
-          <FadeIn>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-1">
-                <h2 className="text-sm font-mono text-primary mb-4 tracking-widest uppercase">02 / Areas of Interest</h2>
-                <h3 className="text-3xl font-serif mb-6">Core Research Domains</h3>
-                <p className="text-muted-foreground">
-                  Our theoretical and applied work concentrates on structural domains that define modern intelligence systems.
-                </p>
-              </div>
-              <div className="lg:col-span-2">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                  {areas.map((area, idx) => (
-                    <FadeIn key={idx} delay={idx * 0.1}>
-                      <div className="flex items-start gap-4 group">
-                        <div className="mt-1 p-3 bg-background border border-white/5 rounded-lg text-primary group-hover:bg-primary/10 group-hover:border-primary/20 transition-colors">
-                          {area.icon}
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-medium mb-2">{area.title}</h4>
-                          <div className="h-[1px] w-8 bg-white/10 group-hover:w-16 group-hover:bg-primary/50 transition-all duration-300"></div>
-                        </div>
-                      </div>
-                    </FadeIn>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Research & Development */}
-      <section id="research" className="py-32 px-6 md:px-12 border-t border-white/5 relative overflow-hidden">
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="max-w-4xl mx-auto relative z-10">
-          <FadeIn>
-            <h2 className="text-sm font-mono text-primary mb-8 tracking-widest uppercase">03 / Research & Development</h2>
-            <div className="space-y-8 text-xl md:text-2xl text-muted-foreground leading-relaxed">
-              <p>
-                We operate at the intersection of technology, systems thinking, and applied research. Our focus is understanding how advances in AI and related technologies are changing the way individuals, organizations, and institutions make decisions and solve problems.
-              </p>
-              <p>
-                Through ongoing research and experimentation, we seek to identify opportunities that may shape the next generation of intelligent systems.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Current Status */}
-      <section id="status" className="py-32 px-6 md:px-12 border-t border-white/5 bg-secondary/30 relative">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <div className="flex items-center gap-4 mb-8">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-              </span>
-              <h2 className="text-sm font-mono text-primary tracking-widest uppercase">04 / Current Status</h2>
-            </div>
-            
-            <div className="bg-background border border-white/5 p-8 md:p-12 rounded-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-5">
-                <Activity className="w-32 h-32" />
-              </div>
-              <p className="text-lg md:text-xl text-white/80 leading-relaxed relative z-10">
-                Arvencor is presently engaged in research and development activities. We regularly engage with researchers, technologists, operators, academics, and industry practitioners to better understand the challenges and opportunities emerging across the AI ecosystem.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Connect */}
-      <section id="connect" className="py-32 px-6 md:px-12 border-t border-white/5 relative">
-        <div className="max-w-4xl mx-auto text-center">
-          <FadeIn>
-            <h2 className="text-sm font-mono text-primary mb-6 tracking-widest uppercase">05 / Connect</h2>
-            <h3 className="text-4xl md:text-5xl font-serif mb-8">Initiate Dialogue</h3>
-            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              We welcome conversations with individuals and organizations working on ambitious problems in technology, intelligence, and complex systems. For research inquiries, partnerships, or general discussions, please contact us.
+            <p>
+              Through ongoing research and experimentation, we seek to identify opportunities that
+              may shape the next generation of intelligent systems.
             </p>
-            <a 
-              href="mailto:hello@arvencor.com"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-medium rounded-sm hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-            >
-              <Mail className="w-5 h-5" />
-              hello@arvencor.com
-            </a>
-          </FadeIn>
+          </motion.div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 px-6 md:px-12 border-t border-white/5 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground/60">
-        <div>&copy; {new Date().getFullYear()} Arvencor. All rights reserved.</div>
-        <div className="font-mono text-xs tracking-widest uppercase">Calibrated. Aligned. Trusted.</div>
+      {/* ── Current Status ── */}
+      <section id="status" className="py-20 px-6 md:px-16 border-t border-white/5 bg-white/[0.02]">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="max-w-3xl mx-auto flex gap-5 items-start"
+        >
+          <div className="mt-1.5 shrink-0">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-50" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+            </span>
+          </div>
+          <div>
+            <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-3">Current Status</span>
+            <p className="text-base md:text-lg text-white/60 leading-relaxed">
+              Arvencor is presently engaged in research and development activities. We regularly
+              engage with researchers, technologists, operators, academics, and industry practitioners
+              to better understand the challenges and opportunities emerging across the AI ecosystem.
+            </p>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── Connect ── */}
+      <section id="connect" className="py-32 px-6 md:px-16 border-t border-white/5">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="max-w-2xl mx-auto text-center"
+        >
+          <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-6">Connect</span>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">Let's talk</h2>
+          <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
+            We welcome conversations with individuals and organizations working on ambitious problems
+            in technology, intelligence, and complex systems.
+          </p>
+          <a
+            href="mailto:hello@arvencor.com"
+            data-testid="link-contact-email"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-primary text-[13px] font-semibold tracking-wide text-background hover:bg-primary/85 transition-colors"
+          >
+            hello@arvencor.com
+          </a>
+        </motion.div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="py-8 px-8 md:px-16 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-3 text-[12px] text-white/20">
+        <img src={logoPath} alt="Arvencor" className="h-5 w-auto opacity-30" />
+        <span>&copy; {new Date().getFullYear()} Arvencor. All rights reserved.</span>
       </footer>
+
     </div>
   );
 }
