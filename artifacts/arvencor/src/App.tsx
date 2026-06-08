@@ -4,8 +4,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { motion } from "framer-motion";
-const logoPath = `${import.meta.env.BASE_URL}logo.png`;
-
 const queryClient = new QueryClient();
 
 const fadeUp = {
@@ -33,8 +31,8 @@ function Home() {
 
       {/* ── Nav ── */}
       <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-8 md:px-16 h-16 border-b border-white/5 bg-background/70 backdrop-blur-md">
-        <a href="#hero">
-          <img src={logoPath} alt="Arvencor" className="h-8 w-auto opacity-90 hover:opacity-100 transition-opacity" />
+        <a href="#hero" data-testid="link-nav-home" className="text-sm font-semibold tracking-[0.2em] text-white/90 hover:text-white transition-colors uppercase">
+          Arvencor
         </a>
         <div className="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-white/40 font-medium">
           <a href="#about"   className="hover:text-white/80 transition-colors">About</a>
@@ -45,21 +43,6 @@ function Home() {
 
       {/* ── Hero ── */}
       <section id="hero" className="flex flex-col items-center justify-center text-center min-h-screen px-6 pt-16">
-
-        {/* Big logo mark */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: [0.22, 0.61, 0.36, 1] }}
-          className="mb-10"
-        >
-          <img
-            src={logoPath}
-            alt="Arvencor"
-            className="h-40 md:h-52 w-auto mx-auto"
-            data-testid="img-hero-logo"
-          />
-        </motion.div>
 
         <motion.p
           custom={0.3}
@@ -243,7 +226,7 @@ function Home() {
 
       {/* ── Footer ── */}
       <footer className="py-8 px-8 md:px-16 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-3 text-[12px] text-white/20">
-        <img src={logoPath} alt="Arvencor" className="h-5 w-auto opacity-30" />
+        <span className="text-[11px] font-semibold tracking-[0.25em] uppercase text-white/20">Arvencor</span>
         <span>&copy; {new Date().getFullYear()} Arvencor. All rights reserved.</span>
       </footer>
 
