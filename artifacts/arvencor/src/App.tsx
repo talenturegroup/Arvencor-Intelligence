@@ -42,7 +42,7 @@ function Home() {
       </nav>
 
       {/* ── Hero ── */}
-      <section id="hero" className="flex flex-col items-center justify-center text-center min-h-screen px-6 pt-16">
+      <section id="hero" className="flex flex-col items-center justify-center text-center min-h-screen px-6 pt-16 -mt-8">
 
         <motion.p
           custom={0.3}
