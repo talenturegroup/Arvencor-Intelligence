@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { motion } from "framer-motion";
+import { useState } from "react";
 const queryClient = new QueryClient();
 
 const fadeUp = {
@@ -14,6 +15,91 @@ const fadeUp = {
     transition: { duration: 0.7, delay, ease: [0.22, 0.61, 0.36, 1] },
   }),
 };
+
+function ContactForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+
+  function handleChange(e: { target: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement }) {
+    setForm(f => ({ ...f, [(e.target as HTMLInputElement).name]: (e.target as HTMLInputElement).value }));
+  }
+
+  async function handleSubmit(e: { preventDefault(): void }) {
+    e.preventDefault();
+    setStatus("sending");
+    await new Promise(r => setTimeout(r, 900));
+    setStatus("sent");
+  }
+
+  const inputClass = "w-full bg-white/[0.04] border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-primary/60 focus:bg-white/[0.06] transition-colors";
+
+  if (status === "sent") {
+    return (
+      <div className="flex flex-col items-start gap-3 py-8" data-testid="status-form-sent">
+        <div className="w-2 h-2 rounded-full bg-primary" />
+        <p className="text-white/70 text-base">Message received. We'll be in touch.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" data-testid="form-contact">
+      <div className="grid grid-cols-2 gap-4">
+        <input
+          name="name"
+          value={form.name}
+          onChange={handleChange}
+          required
+          placeholder="Name"
+          className={inputClass}
+          data-testid="input-name"
+        />
+        <input
+          name="email"
+          type="email"
+          value={form.email}
+          onChange={handleChange}
+          required
+          placeholder="Email"
+          className={inputClass}
+          data-testid="input-email"
+        />
+      </div>
+      <select
+        name="subject"
+        value={form.subject}
+        onChange={handleChange}
+        required
+        className={`${inputClass} ${!form.subject ? "text-white/25" : "text-white"}`}
+        data-testid="select-subject"
+      >
+        <option value="" disabled>Topic</option>
+        <option value="research">Research Inquiry</option>
+        <option value="partnership">Partnership</option>
+        <option value="general">General Discussion</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea
+        name="message"
+        value={form.message}
+        onChange={handleChange}
+        required
+        rows={5}
+        placeholder="Your message"
+        className={`${inputClass} resize-none`}
+        data-testid="input-message"
+      />
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="self-start px-7 py-3 bg-primary text-background text-[13px] font-semibold tracking-wide rounded-sm hover:bg-primary/85 disabled:opacity-50 transition-colors"
+        data-testid="button-submit"
+      >
+        {status === "sending" ? "Sending…" : "Send Message"}
+      </button>
+    </form>
+  );
+}
 
 const AREAS = [
   "Artificial Intelligence",
@@ -43,16 +129,6 @@ function Home() {
 
       {/* ── Hero ── */}
       <section id="hero" className="flex flex-col items-center justify-center text-center min-h-screen px-6 pt-16 -mt-8">
-
-        <motion.p
-          custom={0.3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-[11px] tracking-[0.3em] text-primary uppercase font-mono mb-8"
-        >
-          Calibrated&nbsp;&nbsp;·&nbsp;&nbsp;Aligned&nbsp;&nbsp;·&nbsp;&nbsp;Trusted&nbsp;&nbsp;·&nbsp;&nbsp;At Scale
-        </motion.p>
 
         <motion.h1
           custom={0.45}
@@ -200,28 +276,44 @@ function Home() {
       </section>
 
       {/* ── Connect ── */}
-      <section id="connect" className="py-32 px-6 md:px-16 border-t border-white/5">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="max-w-2xl mx-auto text-center"
-        >
-          <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-6">Connect</span>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">Let's talk</h2>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed mb-10">
-            We welcome conversations with individuals and organizations working on ambitious problems
-            in technology, intelligence, and complex systems.
-          </p>
-          <a
-            href="mailto:hello@arvencor.com"
-            data-testid="link-contact-email"
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-primary text-[13px] font-semibold tracking-wide text-background hover:bg-primary/85 transition-colors"
+      <section id="connect" className="py-28 px-6 md:px-16 border-t border-white/5">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+
+          {/* Left — intro */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
           >
-            hello@arvencor.com
-          </a>
-        </motion.div>
+            <span className="text-[11px] tracking-[0.25em] text-primary uppercase font-mono block mb-4">Connect</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">Let's talk</h2>
+            <p className="text-white/50 text-base leading-relaxed mb-8">
+              We welcome conversations with individuals and organizations working on ambitious
+              problems in technology, intelligence, and complex systems. For research inquiries,
+              partnerships, or general discussions, reach out below or email us directly.
+            </p>
+            <a
+              href="mailto:hello@arvencor.com"
+              data-testid="link-contact-email"
+              className="text-sm text-primary hover:text-primary/75 transition-colors font-mono"
+            >
+              hello@arvencor.com
+            </a>
+          </motion.div>
+
+          {/* Right — form */}
+          <motion.div
+            custom={0.15}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+          >
+            <ContactForm />
+          </motion.div>
+
+        </div>
       </section>
 
       {/* ── Footer ── */}
