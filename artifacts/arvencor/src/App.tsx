@@ -145,10 +145,10 @@ function Home() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-sm md:text-base text-white/50 max-w-lg leading-relaxed"
+          className="text-sm text-white/50 leading-relaxed"
         >
-          An independent R&amp;D company exploring the intersection of artificial intelligence,<br className="hidden md:block" />
-          human decision-making, and complex systems.
+          <span className="md:block">An independent R&amp;D company exploring the intersection of</span>
+          <span className="md:block">artificial intelligence, human decision-making, and complex systems.</span>
         </motion.p>
 
         {/* Scroll hint */}
