@@ -145,7 +145,7 @@ function Home() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-base md:text-lg text-white/50 max-w-2xl leading-relaxed"
+          className="text-sm md:text-base text-white/50 max-w-lg leading-relaxed"
         >
           An independent R&amp;D company exploring the intersection of artificial intelligence,<br className="hidden md:block" />
           human decision-making, and complex systems.
